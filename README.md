@@ -1,0 +1,91 @@
+# Atelier 6 - Application de Gestion des Étudiants et Absences (Spring MVC)
+
+Ce projet est une application web développée avec **Spring Boot** (architecture MVC) permettant de gérer des étudiants et leurs absences. Elle utilise **Thymeleaf** pour le rendu des vues et **Spring Data JPA** pour la persistance des données.
+
+## 📋 Fonctionnalités
+
+* **Gestion des Étudiants** :
+    * Afficher la liste des étudiants (Nom, Prénom).
+    * Ajouter un nouvel étudiant via une fenêtre modale (AJAX).
+* **Gestion des Absences** :
+    * Consulter l'historique des absences pour un étudiant spécifique.
+    * Ajouter une nouvelle absence (Date, Justification) pour un étudiant.
+* **Interface Utilisateur** :
+    * Interface responsive stylisée avec **Tailwind CSS**.
+
+## 🛠 Technologies Utilisées
+
+* **Backend** :
+    * Java 21
+    * Spring Boot (Web, Data JPA, DevTools)
+    * Maven (Gestion des dépendances)
+* **Frontend** :
+    * Thymeleaf (Moteur de template)
+    * Tailwind CSS (via CDN)
+    * Javascript (Fetch API pour les requêtes asynchrones)
+* **Base de Données** :
+    * MySQL
+    * Hibernate (ORM)
+* **Outils** :
+    * Lombok (pour réduire le code boilerplate)
+
+## ⚙️ Prérequis
+
+Avant de lancer l'application, assurez-vous d'avoir installé :
+* **Java JDK 21**
+* **MySQL**
+
+## 🚀 Installation et Configuration
+
+1.  **Cloner le dépôt** :
+    ```bash
+    git clone <votre-url-repo>
+    cd atelier6_application_webMVCspring
+    ```
+
+2.  **Configuration de la Base de Données** :
+    * Créez une base de données MySQL nommée `gestionAbsence` (ou laissez Spring la créer si vous avez les droits, grâce au paramètre `createDatabaseIfNotExist=true` configuré).
+    * Ouvrez le fichier `src/main/resources/application.properties` et vérifiez vos identifiants MySQL (par défaut configuré sur `root` sans mot de passe) :
+        ```properties
+        spring.datasource.url=jdbc:mysql://localhost:3306/gestionAbsence?createDatabaseIfNotExist=true
+        spring.datasource.username=root
+        spring.datasource.password=VOTRE_MOT_DE_PASSE
+        ```
+
+3.  **Lancer l'application** :
+    Vous pouvez utiliser le wrapper Maven inclus pour exécuter l'application sans installer Maven globalement :
+
+    * **Sous Windows** :
+        ```cmd
+        mvnw.cmd spring-boot:run
+        ```
+    * **Sous Linux/Mac** :
+        ```bash
+        ./mvnw spring-boot:run
+        ```
+
+4.  **Accéder à l'application** :
+    Ouvrez votre navigateur et allez à l'adresse : `http://localhost:8080/etudiants`
+
+## 📂 Structure du Projet
+
+L'application suit l'architecture classique en couches de Spring Boot :
+
+* `src/main/java/com/fstt/atelier6/`
+    * `entities/` : Entités JPA (`Etudiant`, `Absence`).
+    * `repositories/` : Interfaces Spring Data JPA pour l'accès aux données.
+    * `services/` : Logique métier.
+    * `controllers/` : Contrôleurs Web (`EtudiantController`, `AbsenceController`).
+* `src/main/resources/templates/` : Vues HTML Thymeleaf (`etudiant.html`, `absences.html`).
+
+## 📝 API Endpoints (Vues)
+
+| Méthode | URL | Description |
+| :--- | :--- | :--- |
+| `GET` | `/etudiants` | Affiche la liste des étudiants |
+| `POST` | `/etudiants/add` | Ajoute un étudiant (AJAX) |
+| `GET` | `/absences/{id}` | Affiche les absences de l'étudiant `{id}` |
+| `POST` | `/absences/add/{id}` | Ajoute une absence pour l'étudiant `{id}` |
+
+---
+*Projet réalisé dans le cadre de l'Atelier 6 - Spring MVC.*
